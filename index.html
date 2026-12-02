@@ -4,146 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>MetMariekeMouwe – Training en coaching voor teamleiders</title>
+<title>Training en coaching voor teamleiders – MetMariekeMouwe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
-<style>
-  /* Kleuren overgenomen van metmariekemouwe.nl */
-  :root{
-    --bordeaux:#732D2E;   /* menubalk, koppen, knoppen */
-    --roest:#944B3B;      /* logo-letters */
-    --mint:#F2FBF7;       /* lichte achtergrond */
-    --mint-rand:#D5EAE5;  /* randen en lijnen */
-    --grijs:#91908E;      /* lijnen in het logo */
-    --tekst:#1F1F1F;
-    --wit:#FFFFFF;
-    /* Zet een foto van Marieke als marieke.jpg in de repo */
-    --foto:url("marieke.jpg");
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:90px}
-  body{font-family:"Figtree",Arial,sans-serif;font-size:1.0625rem;line-height:1.8;color:var(--tekst);background:var(--wit)}
-  a{color:inherit}
-  :focus-visible{outline:3px solid var(--roest);outline-offset:3px}
-  .wrap{max-width:1200px;margin:0 auto;padding:0 1.5rem}
-  h1,h2,h3{line-height:1.2;font-weight:600;color:var(--bordeaux)}
-  h2{font-size:clamp(1.7rem,3vw,2.2rem);margin-bottom:1rem}
-  h3{font-size:1.4rem;font-weight:500;color:var(--roest);margin-bottom:.5rem}
-  p{max-width:65ch}
-  p+p{margin-top:1rem}
-
-  /* header: transparant over de foto, logo groot in een wit blok */
-  header{position:fixed;inset:0 0 auto 0;z-index:20;transition:background-color .4s ease,box-shadow .4s ease}
-  .nav{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;height:110px;transition:height .4s ease}
-  .logo{display:block;background:var(--wit);border-radius:0 0 20px 20px;padding:18px 26px 20px;box-shadow:0 6px 20px rgba(0,0,0,.12);transition:padding .4s ease,border-radius .4s ease,margin .4s ease}
-  .logo img{height:120px;width:auto;display:block;transition:height .4s ease}
-  .logo .alt{display:block;font-weight:700;color:var(--bordeaux);font-size:1.4rem;line-height:120px;text-decoration:none;transition:line-height .4s ease,font-size .4s ease}
-  .nav ul{display:flex;gap:1.75rem;list-style:none;font-weight:500;margin-top:42px;transition:margin .4s ease}
-  .nav a{text-decoration:none;color:var(--wit);text-shadow:0 1px 8px rgba(0,0,0,.35)}
-  .nav .logo,.nav .logo .alt{text-shadow:none}
-  .nav ul a:hover,.nav ul a[aria-current]{text-decoration:underline;text-underline-offset:6px}
-  .menu-knop{display:none;margin-top:28px;background:rgba(115,45,46,.85);border:1px solid var(--wit);color:var(--wit);font:inherit;padding:.3rem .8rem;border-radius:4px}
-
-  /* na scrollen: gekleurde balk, logo klein erin */
-  header.klein{background:rgba(115,45,46,.94);box-shadow:0 2px 14px rgba(0,0,0,.15)}
-  header.klein .nav{height:72px;align-items:center}
-  header.klein .logo{padding:6px 12px;border-radius:10px;box-shadow:none}
-  header.klein .logo img{height:44px}
-  header.klein .logo .alt{line-height:44px;font-size:1.05rem}
-  header.klein .nav ul{margin-top:0}
-  header.klein .nav a{text-shadow:none}
-  header.klein .menu-knop{margin-top:0}
-
-  .concept{position:fixed;right:1rem;bottom:1rem;z-index:30;background:var(--mint);border:1px solid var(--mint-rand);color:var(--bordeaux);font-size:.85rem;padding:.35rem .9rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-
-  /* hero: grote kop op de foto, witte kaart eronder (zoals Santing) */
-  .hero{position:relative;background:var(--foto) left center/cover no-repeat,linear-gradient(135deg,#D9C2A8,#A8776A 55%,#6B3F3C);padding:34vh 0 5rem}
-  .foto-hint{position:absolute;left:5%;bottom:3rem;color:rgba(255,255,255,.8);font-style:italic;max-width:26ch}
-  .hero h1{font-family:"Source Serif 4",Georgia,serif;font-weight:400;color:var(--wit);font-size:clamp(3rem,7.5vw,6.4rem);line-height:1.02;max-width:9ch;margin-left:45%;text-shadow:0 2px 24px rgba(0,0,0,.25)}
-  .kaart{background:var(--wit);width:min(660px,100%);margin:12rem 0 0 auto;padding:2.5rem 2.75rem 2.75rem;border-radius:24px}
-  .kaart h2{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:1rem}
-
-  /* band over de foto */
-  .band{background:linear-gradient(rgba(115,45,46,.86),rgba(115,45,46,.86)),var(--foto) left bottom/cover no-repeat,var(--bordeaux);color:var(--wit);padding:4.5rem 0}
-  .band p.groot{font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.25;font-weight:500;max-width:28ch}
-  .knoppen{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
-  .knop{display:inline-block;text-decoration:none;font-weight:500;padding:.7rem 1.3rem;border-radius:4px;border:1px solid var(--wit);letter-spacing:.02em}
-  .knop.vol{background:var(--mint);border-color:var(--mint);color:var(--bordeaux)}
-  .knop.rand{color:var(--wit)}
-  .knop:hover{filter:brightness(1.06)}
-  .knop.bordeaux{background:var(--bordeaux);border-color:var(--bordeaux);color:var(--wit)}
-
-  section{padding:5rem 0}
-
-  /* drie diensten */
-  .diensten{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;text-align:center}
-  .dienst svg{width:64px;height:64px;stroke:var(--grijs);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:1.25rem}
-  .dienst p{margin:0 auto;font-size:1rem}
-  .dienst .vorm{color:var(--roest);font-size:.95rem;margin-top:.75rem}
-  .intro{text-align:center;margin-bottom:3.5rem}
-  .intro p{margin:0 auto}
-
-  /* waarom + quote */
-  .waarom{background:var(--mint);border-top:1px solid var(--mint-rand);border-bottom:1px solid var(--mint-rand)}
-  .waarom .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
-  blockquote{font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.35;color:var(--bordeaux);font-weight:500;border-left:3px solid var(--roest);padding-left:1.5rem}
-  cite{display:block;font-size:1rem;font-style:normal;color:var(--tekst);margin-top:1rem}
-  .meer{display:inline-block;margin-top:1rem;color:var(--roest);font-weight:500}
-
-  /* werkwijze */
-  .stappen{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:2.5rem}
-  .stappen li{counter-increment:s}
-  .stappen li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid var(--roest);color:var(--roest);font-weight:600;margin-bottom:1rem}
-  .stappen h3{font-size:1.2rem}
-  .stappen p{font-size:1rem}
-
-  /* over */
-  .over .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:center}
-  .portret{aspect-ratio:4/5;border-radius:24px;background:var(--foto) center/cover no-repeat,var(--mint);border:1px solid var(--mint-rand);display:grid;place-items:center;color:var(--grijs);font-style:italic}
-
-  /* contact */
-  .contact{text-align:center;background:var(--mint);border-top:1px solid var(--mint-rand)}
-  .contact p{margin:0 auto}
-  .contact .knoppen{justify-content:center}
-
-  /* tekst die omhoog komt bij scrollen */
-  .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
-  .js .reveal.zichtbaar{opacity:1;transform:none}
-  .js .reveal.d1{transition-delay:.15s}.js .reveal.d2{transition-delay:.3s}.js .reveal.d3{transition-delay:.45s}
-  @media (prefers-reduced-motion:reduce){
-    .js .reveal{opacity:1;transform:none;transition:none}
-    .nav,.logo img{transition:none}
-  }
-
-  footer{background:var(--bordeaux);color:var(--wit);padding:3rem 0 2rem;font-size:.95rem}
-  footer .wrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem}
-  footer strong{display:block;font-size:1.1rem;margin-bottom:.5rem}
-  footer .klein{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.25);padding-top:1.25rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;opacity:.85}
-
-  @media (max-width:900px){
-    .nav{height:90px}
-    .logo{padding:10px 14px 12px}
-    .logo img{height:70px}
-    .logo .alt{line-height:70px}
-    .nav ul{display:none}
-    .nav.open ul{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--bordeaux);padding:1rem 1.5rem;gap:.75rem;margin:0}
-    .nav.open ul a{text-shadow:none}
-    .menu-knop{display:block}
-    .hero{padding-top:200px}
-    .hero h1{margin-left:0}
-    .kaart{margin-top:6rem}
-    .foto-hint{display:none}
-    .diensten,.waarom .wrap,.over .wrap,footer .wrap{grid-template-columns:1fr}
-    .stappen{grid-template-columns:1fr 1fr}
-    .portret{max-width:320px}
-  }
-  @media (max-width:560px){
-    .stappen{grid-template-columns:1fr}
-    .kaart{padding:2rem 1.5rem}
-    section{padding:3.5rem 0}
-  }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -151,27 +16,27 @@
 
 <header>
   <nav class="wrap nav" aria-label="Hoofdmenu">
-    <a class="logo" href="#top" aria-label="MetMariekeMouwe, naar boven">
-      <img src="https://metmariekemouwe.nl/wp-content/uploads/2026/01/Logo-website-scaled.jpg" alt="MetMariekeMouwe – Training en Coaching"
-           onerror="this.outerHTML='<span class=&quot;alt&quot;>MetMariekeMouwe</span>'">
+    <a class="logo" href="index.html" aria-label="MetMariekeMouwe, naar de homepage">
+      <img src="https://metmariekemouwe.nl/wp-content/uploads/2026/01/Logo-website-scaled.jpg" alt="MetMariekeMouwe – Training en Coaching" onerror="this.outerHTML='<span class=&quot;alt&quot;>MetMariekeMouwe</span>'">
     </a>
-    <button class="menu-knop" aria-expanded="false" onclick="const n=this.closest('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">Menu</button>
+    <button class="menu-knop" aria-expanded="false">Menu</button>
     <ul>
-      <li><a href="#top" aria-current="page">Home</a></li>
-      <li><a href="#aanbod">Aanbod</a></li>
-      <li><a href="#werkwijze">Werkwijze</a></li>
-      <li><a href="#over">Over Marieke</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="teamleiders.html">Voor teamleiders</a></li>
+      <li><a href="organisaties.html">Voor organisaties</a></li>
+      <li><a href="bewustzijnswiel.html">Het Bewustzijnswiel</a></li>
+      <li><a href="over-marieke.html">Over Marieke</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
   </nav>
 </header>
 
-<main id="top">
+<main>
   <div class="hero">
     <span class="foto-hint" aria-hidden="true">Hier komt de foto, bijvoorbeeld een roeiploeg met stuurman</span>
     <div class="wrap">
       <h1 class="reveal">Jij bent de coach van je team.</h1>
-      <div class="kaart reveal">
+      <div class="kaart reveal d1">
         <h2>Training en coaching voor teamleiders</h2>
         <p>Hallo, met Marieke Mouwe. Als teamleider sta je elke dag midden in je team. Jij ziet wie wat nodig heeft, waar het schuurt en waar de energie zit. Daarom werk ik niet met je team, maar met jou.</p>
         <p>Ik leer je hoe je zelf de samenwerking in je team versterkt. Van een startend team dat elkaar nog moet vinden tot een zelfsturend team dat beter gebruik wil maken van verschillen. Geen jarenlange training: praktisch, concreet en compact.</p>
@@ -183,43 +48,26 @@
     <div class="wrap">
       <p class="groot reveal">Sterk persoonlijk leiderschap; veerkrachtig team!</p>
       <div class="knoppen reveal d1">
-        <a class="knop vol" href="#aanbod">Voor teamleiders</a>
-        <a class="knop rand" href="#werkwijze">Voor organisaties</a>
+        <a class="knop vol" href="teamleiders.html">Voor teamleiders</a>
+        <a class="knop rand" href="organisaties.html">Voor organisaties</a>
       </div>
     </div>
   </div>
 
-  <section id="aanbod">
+  <section class="midden">
     <div class="wrap">
-      <div class="intro reveal">
-        <h2>Hoe ik je help</h2>
-        <p>Afhankelijk van jouw vraag bepalen we wat past bij jouw situatie.</p>
-      </div>
-      <div class="diensten">
-        <article class="dienst reveal d0">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="20" r="8"/><path d="M10 50c0-9 6-15 14-15s14 6 14 15"/><path d="M40 14h16v12H46l-6 5z"/></svg>
-          <h3>Coaching voor teamleiders</h3>
-          <p>We werken aan jouw rol als coach van je team. Hoe geef je richting én ruimte? Hoe ga je om met spanning in het team? Met echte casussen uit jouw praktijk.</p>
-          <p class="vorm">Individueel, 5 tot 8 gesprekken</p>
-        </article>
-        <article class="dienst reveal d1">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="14" r="6"/><circle cx="14" cy="40" r="6"/><circle cx="50" cy="40" r="6"/><path d="M28 19 17 34M36 19l11 15M20 40h24"/></svg>
-          <h3>Leergang Teamleider als teamcoach</h3>
-          <p>In een kleine groep teamleiders oefen je met wat je morgen nodig hebt. Je leert zien in welke fase je team zit en welke interventie dan past.</p>
-          <p class="vorm">In een kleine groep</p>
-        </article>
-        <article class="dienst reveal d2">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="6"/><path d="M32 10v16M32 38v16M10 32h16M38 32h16M16.5 16.5l11 11M36.5 36.5l11 11M47.5 16.5l-11 11M27.5 36.5l-11 11"/></svg>
-          <h3>Gereedschap voor je team</h3>
-          <p>Je leert zelf werken met de teamscan, het Bewustzijnswiel en het Ontwikkelspel. Zo zie je waar je team staat en breng je zelf het goede gesprek op gang.</p>
-          <p class="vorm">Losse module of onderdeel van een traject</p>
-        </article>
+      <h2 class="reveal">Waar kan ik je mee helpen?</h2>
+      <p class="reveal">Afhankelijk van jouw vraag bepalen we wat past bij jouw situatie.</p>
+      <div class="tegels">
+        <a class="tegel reveal" href="teamleiders.html"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="20" r="8"/><path d="M10 50c0-9 6-15 14-15s14 6 14 15"/><path d="M40 14h16v12H46l-6 5z"/></svg><h3>Voor teamleiders</h3><p>Je wilt dat je team beter samenwerkt. Ik coach en train je om de coach van je eigen team te worden.</p><span class="lees">Lees meer</span></a>
+        <a class="tegel reveal d1" href="organisaties.html"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="14" r="6"/><circle cx="14" cy="40" r="6"/><circle cx="50" cy="40" r="6"/><path d="M28 19 17 34M36 19l11 15M20 40h24"/></svg><h3>Voor organisaties</h3><p>Je wilt dat je leidinggevenden hun teams zelf in beweging brengen. Samen stellen we een traject op maat samen.</p><span class="lees">Lees meer</span></a>
+        <a class="tegel reveal d2" href="bewustzijnswiel.html"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="6"/><path d="M32 10v16M32 38v16M10 32h16M38 32h16M16.5 16.5l11 11M36.5 36.5l11 11M47.5 16.5l-11 11M27.5 36.5l-11 11"/></svg><h3>Het Bewustzijnswiel</h3><p>De methode onder mijn werk. Je leert herkennen wat bij je past en wat je nodig hebt om verder te groeien.</p><span class="lees">Lees meer</span></a>
       </div>
     </div>
   </section>
 
-  <section class="waarom">
-    <div class="wrap">
+  <section class="licht">
+    <div class="wrap twee">
       <blockquote class="reveal">
         Ik kijk naar het hele stuk, niet naar één scène. Wie zijn de spelers en wat willen ze laten zien?
         <cite>Marieke Mouwe</cite>
@@ -227,44 +75,18 @@
       <div class="reveal d1">
         <h2>Een trainer komt en gaat. Jij blijft.</h2>
         <p>Een team ontwikkelt zich niet in een paar trainingsdagen. Dat gebeurt elke dag, in het werk. Daar sta jij. Als jij weet wat je team nodig heeft en hoe je daarop inspeelt, blijft de verbetering ook staan als ik weer weg ben.</p>
-        <a class="meer" href="#werkwijze">Meer over mijn werkwijze</a>
+        <a class="meer" href="over-marieke.html">Meer over Marieke</a>
       </div>
     </div>
   </section>
-
-  <section id="werkwijze">
-    <div class="wrap">
-      <h2 class="reveal">Zo gaan we te werk</h2>
-      <p>Voor teamleiders die zelf aan de slag willen, en voor organisaties die hun leidinggevenden willen versterken.</p>
-      <ol class="stappen">
-        <li class="reveal d0"><h3>Kennismaken</h3><p>Een vrijblijvend gesprek van 30 minuten. Wat speelt er, wat wil je bereiken en klikt het?</p></li>
-        <li class="reveal d1"><h3>Plan op maat</h3><p>Ik zet je vraag op papier en doe een voorstel. Jij beslist.</p></li>
-        <li class="reveal d2"><h3>Oefenen</h3><p>We werken met jouw praktijk. Je probeert nieuw gedrag uit en ontdekt wat bij jou past.</p></li>
-        <li class="reveal d3"><h3>Zelf aan de slag</h3><p>Je past het toe in je team. Resultaat telt en tussentijds afstemmen is vanzelfsprekend.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="over" id="over">
-    <div class="wrap">
-      <div class="portret reveal">Foto van Marieke</div>
-      <div>
-        <h2>Over Marieke</h2>
-        <p>Ik ben neerlandica en was docent drama. Al zo'n 30 jaar werk ik als trainer, coach en regisseur van teams en leiders. Om structuur te geven aan hoe ik werk, ontwikkelde ik het Bewustzijnswiel.</p>
-        <p>Wat me drijft? Potentie zien en die naar boven halen. Mensen die in hun kracht staan, vol energie, en zelfstandig verder groeien. Dat gun ik jou, en via jou je hele team.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <h2 class="reveal">Heb je een vraag?</h2>
+  <section class="licht midden">
+    <div class="wrap reveal">
+      <h2>Heb je een vraag?</h2>
       <p>Ben je benieuwd wat samenwerking MetMariekeMouwe voor jou en je team kan betekenen? Kies direct voor een vrijblijvend gesprek.</p>
-      <div class="knoppen">
-        <a class="knop bordeaux" href="mailto:marieke@metmariekemouwe.nl">Contact opnemen</a>
-      </div>
+      <div class="knoppen" style="justify-content:center"><a class="knop bordeaux" href="contact.html">Contact opnemen</a></div>
     </div>
   </section>
+
 </main>
 
 <footer>
@@ -272,19 +94,10 @@
     <div><strong>MetMariekeMouwe</strong>Training en coaching voor teamleiders</div>
     <div><strong>Contact</strong><a href="mailto:marieke@metmariekemouwe.nl">marieke@metmariekemouwe.nl</a><br><a href="tel:+31626138999">06 261 389 99</a></div>
     <div><strong>Volg Marieke</strong><a href="https://nl.linkedin.com/in/mariekemouwe">LinkedIn</a><br><a href="https://www.facebook.com/coachingmetmariekemouwe/">Facebook</a></div>
-    <div class="klein"><span>© 2026 MetMariekeMouwe</span><a href="https://metmariekemouwe.nl/privacyverklaring/">Privacyverklaring</a></div>
+    <div class="klein-print"><span>© 2026 MetMariekeMouwe</span><a href="https://metmariekemouwe.nl/privacyverklaring/">Privacyverklaring</a></div>
   </div>
 </footer>
 
-<script>
-  // Logo groot bovenaan, klein in de menubalk bij scrollen
-  const kop=document.querySelector('header');
-  const check=()=>kop.classList.toggle('klein',window.scrollY>40);
-  addEventListener('scroll',check,{passive:true});check();
-  // Tekst die omhoog komt zodra hij in beeld scrollt
-  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('zichtbaar');obs.unobserve(e.target)}}),{threshold:.15});
-  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-</script>
-
+<script src="main.js"></script>
 </body>
 </html>

@@ -1,0 +1,166 @@
+/* Kleuren overgenomen van metmariekemouwe.nl */
+:root{
+  --bordeaux:#732D2E;   /* menubalk, koppen, knoppen */
+  --roest:#944B3B;      /* logo-letters */
+  --mint:#F2FBF7;       /* lichte achtergrond */
+  --mint-rand:#D5EAE5;  /* randen en lijnen */
+  --grijs:#91908E;      /* lijnen in het logo */
+  --tekst:#1F1F1F;
+  --wit:#FFFFFF;
+  --foto:url("hero.jpg"); /* standaard headerfoto; per pagina aan te passen */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"Figtree",Arial,sans-serif;font-size:1.0625rem;line-height:1.8;color:var(--tekst);background:var(--wit)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--roest);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{line-height:1.2;font-weight:600;color:var(--bordeaux)}
+h2{font-size:clamp(1.7rem,3vw,2.2rem);margin-bottom:1rem}
+h3{font-size:1.35rem;font-weight:500;color:var(--roest);margin-bottom:.5rem}
+p{max-width:65ch}
+p+p,p+ul,ul+p{margin-top:1rem}
+.lijst{padding-left:1.2rem;max-width:65ch}
+.lijst li{margin-bottom:.4rem}
+.lijst li::marker{color:var(--roest)}
+
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:20;transition:background-color .6s ease,box-shadow .6s ease}
+.nav{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;height:110px;transition:height .6s ease}
+.logo{display:block;background:var(--wit);border-radius:0 0 20px 20px;padding:18px 26px 20px;box-shadow:0 6px 20px rgba(0,0,0,.12);text-decoration:none;transition:padding .6s ease,border-radius .6s ease,box-shadow .6s ease}
+.logo img{height:120px;width:auto;display:block;transition:height .6s ease}
+.logo .alt{display:block;font-weight:700;color:var(--bordeaux);font-size:1.4rem;line-height:120px;transition:line-height .6s ease,font-size .6s ease}
+.nav ul{display:flex;gap:1.6rem;list-style:none;font-weight:500;margin-top:42px;transition:margin .6s ease}
+.nav ul a{text-decoration:none;color:var(--wit);text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.nav ul a:hover,.nav ul a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+.menu-knop{display:none;margin-top:28px;background:rgba(115,45,46,.85);border:1px solid var(--wit);color:var(--wit);font:inherit;padding:.3rem .8rem;border-radius:4px}
+/* na scrollen: gekleurde balk, logo klein erin */
+header.klein{background:rgba(115,45,46,.94);box-shadow:0 2px 14px rgba(0,0,0,.15)}
+header.klein .nav{height:72px;align-items:center}
+header.klein .logo{padding:6px 12px;border-radius:10px;box-shadow:none}
+header.klein .logo img{height:44px}
+header.klein .logo .alt{line-height:44px;font-size:1.05rem}
+header.klein .nav ul{margin-top:0}
+header.klein .nav ul a{text-shadow:none}
+header.klein .menu-knop{margin-top:0}
+
+.concept{position:fixed;right:1rem;bottom:1rem;z-index:30;background:var(--mint);border:1px solid var(--mint-rand);color:var(--bordeaux);font-size:.85rem;padding:.35rem .9rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--foto) center/cover no-repeat,linear-gradient(135deg,#D9C2A8,#A8776A 55%,#6B3F3C);padding:34vh 0 5rem}
+.hero.sub{padding:30vh 0 4rem}
+.foto-hint{position:absolute;left:5%;bottom:2rem;color:rgba(255,255,255,.8);font-style:italic;max-width:28ch;font-size:.95rem}
+.hero h1{font-family:"Source Serif 4",Georgia,serif;font-weight:400;color:var(--wit);font-size:clamp(3rem,7.5vw,6.4rem);line-height:1.02;max-width:9ch;margin-left:45%;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero.sub h1{font-size:clamp(2.6rem,6vw,5rem);max-width:12ch}
+.kaart{background:var(--wit);width:min(660px,100%);margin:12rem 0 0 auto;padding:2.5rem 2.75rem 2.75rem;border-radius:24px}
+.hero.sub .kaart{margin-top:8rem}
+.kaart h2{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:1rem}
+
+/* ---------- band ---------- */
+.band{background:linear-gradient(rgba(115,45,46,.88),rgba(115,45,46,.88)),var(--foto) center bottom/cover no-repeat,var(--bordeaux);color:var(--wit);padding:4.5rem 0}
+.band p.groot{font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.25;font-weight:500;max-width:28ch}
+.knoppen{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+.knop{display:inline-block;text-decoration:none;font-weight:500;padding:.7rem 1.3rem;border-radius:4px;border:1px solid var(--wit);letter-spacing:.02em}
+.knop.vol{background:var(--mint);border-color:var(--mint);color:var(--bordeaux)}
+.knop.rand{color:var(--wit)}
+.knop.bordeaux{background:var(--bordeaux);border-color:var(--bordeaux);color:var(--wit)}
+.knop:hover{filter:brightness(1.07)}
+
+section{padding:5rem 0}
+.licht{background:var(--mint);border-top:1px solid var(--mint-rand);border-bottom:1px solid var(--mint-rand)}
+.midden{text-align:center}
+.midden p{margin-left:auto;margin-right:auto}
+
+/* ---------- tegels (doorverwijzingen) ---------- */
+.tegels{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:3rem;text-align:center}
+.tegel{display:flex;flex-direction:column;align-items:center;text-decoration:none;padding:2rem 1.5rem;border-radius:20px;transition:background-color .3s ease}
+.tegel:hover{background:var(--mint)}
+.tegel svg{width:64px;height:64px;stroke:var(--grijs);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:1.25rem}
+.tegel p{font-size:1rem;margin:0 auto}
+.tegel .lees{margin-top:1rem;color:var(--bordeaux);font-weight:600;text-decoration:underline;text-underline-offset:5px}
+
+/* ---------- twee kolommen ---------- */
+.twee{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.twee.boven{align-items:start}
+blockquote{font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.35;color:var(--bordeaux);font-weight:500;border-left:3px solid var(--roest);padding-left:1.5rem}
+cite{display:block;font-size:1rem;font-style:normal;color:var(--tekst);margin-top:1rem}
+.meer{display:inline-block;margin-top:1rem;color:var(--roest);font-weight:600}
+.portret{aspect-ratio:4/5;border-radius:24px;background:url("marieke.jpg") center/cover no-repeat,var(--mint);border:1px solid var(--mint-rand);display:grid;place-items:center;color:var(--grijs);font-style:italic;max-width:440px}
+
+/* ---------- blokken en stappen ---------- */
+.blokken{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2rem}
+.blok{background:var(--wit);border:1px solid var(--mint-rand);border-radius:20px;padding:2rem}
+.blok .vorm{color:var(--roest);font-weight:500;margin-top:1rem}
+.stappen{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:2.5rem}
+.stappen li{counter-increment:s}
+.stappen li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid var(--roest);color:var(--roest);font-weight:600;margin-bottom:1rem}
+.stappen h3{font-size:1.2rem}
+.stappen p{font-size:1rem}
+
+/* door Marieke aan te vullen */
+.invullen{border:2px dashed var(--roest);border-radius:16px;padding:1.5rem;color:var(--roest);background:#FFF8F5;font-style:italic}
+.wiel{aspect-ratio:1;max-width:420px;border-radius:50%;border:2px dashed var(--grijs);display:grid;place-items:center;text-align:center;color:var(--grijs);font-style:italic;padding:2rem;background:var(--mint)}
+
+/* contact */
+.gegevens{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.5rem;font-size:1.1rem}
+.gegevens dt{color:var(--roest);font-weight:500}
+
+/* ---------- footer ---------- */
+footer{background:var(--bordeaux);color:var(--wit);padding:3rem 0 2rem;font-size:.95rem}
+footer .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+footer strong{display:block;font-size:1.1rem;margin-bottom:.5rem}
+footer .klein-print{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.25);padding-top:1.25rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;opacity:.85}
+
+/* ---------- tekst die omhoog komt ---------- */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.js .reveal.zichtbaar{opacity:1;transform:none}
+.js .d1{transition-delay:.15s}.js .d2{transition-delay:.3s}.js .d3{transition-delay:.45s}
+@media (prefers-reduced-motion:reduce){
+  .js .reveal{opacity:1;transform:none;transition:none}
+  header,.nav,.logo,.logo img,.nav ul{transition:none}
+}
+
+/* ---------- mobiel ---------- */
+@media (max-width:900px){
+  .nav{height:90px}
+  .logo{padding:10px 14px 12px}
+  .logo img{height:70px}
+  .logo .alt{line-height:70px}
+  .nav ul{display:none}
+  .nav.open ul{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--bordeaux);padding:1rem 1.5rem;gap:.75rem;margin:0}
+  .nav.open ul a{text-shadow:none}
+  .menu-knop{display:block}
+  .hero,.hero.sub{padding-top:200px}
+  .hero h1{margin-left:0}
+  .kaart,.hero.sub .kaart{margin-top:5rem}
+  .foto-hint{display:none}
+  .tegels,.twee,.blokken,footer .wrap{grid-template-columns:1fr}
+  .stappen{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .stappen{grid-template-columns:1fr}
+  .kaart{padding:2rem 1.5rem}
+  section{padding:3.5rem 0}
+}
+
+/* ---------- contactpagina: formulier op foto ---------- */
+.contact-foto{background:var(--foto) center/cover no-repeat,linear-gradient(135deg,#D9C2A8,#A8776A 55%,#6B3F3C);padding:200px 0 5rem;min-height:100vh}
+.contact-raster>*{min-width:0}
+.contact-raster{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:start}
+.contact-kaart{background:var(--wit);border-radius:24px;padding:2.5rem 2.75rem}
+.contact-kaart .label{color:var(--grijs);font-weight:600;letter-spacing:.06em;font-size:.95rem;margin-bottom:1.25rem}
+.contact-kaart h1{font-size:clamp(1.9rem,3.4vw,2.5rem);margin-bottom:1rem}
+.contact-kaart .intro{font-size:1.15rem;margin-bottom:2rem}
+form{display:grid;gap:1.1rem}
+form label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+input,textarea{width:100%;font:inherit;font-size:1rem;color:var(--tekst);padding:.95rem 1.25rem;border:1.5px solid #B9B3A6;border-radius:14px;background:var(--wit)}
+input::placeholder,textarea::placeholder{color:#8F8A80}
+input:focus,textarea:focus{outline:none;border-color:var(--bordeaux);box-shadow:0 0 0 3px rgba(115,45,46,.15)}
+textarea{min-height:220px;resize:vertical}
+.verzend{justify-self:start;font:inherit;font-weight:600;color:var(--bordeaux);background:var(--wit);border:1.5px solid #B9B3A6;border-radius:14px;padding:.85rem 1.75rem;cursor:pointer;margin-top:.5rem}
+.verzend:hover{border-color:var(--bordeaux);background:var(--mint)}
+.melding{color:var(--roest);font-size:.95rem}
+.direct h2{font-size:1.5rem}
+.direct .gegevens{font-size:1rem;margin-top:1rem}
+.direct + .direct{margin-top:2rem}
+@media (max-width:900px){.contact-raster{grid-template-columns:1fr}.contact-foto{padding-top:120px}.contact-kaart{padding:2rem 1.5rem}}
