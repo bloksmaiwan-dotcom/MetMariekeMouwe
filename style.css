@@ -2,8 +2,8 @@
 :root{
   --bordeaux:#732D2E;   /* menubalk, koppen, knoppen */
   --roest:#944B3B;      /* logo-letters */
-  --mint:#F2FBF7;       /* lichte achtergrond */
-  --mint-rand:#D5EAE5;  /* randen en lijnen */
+  --mint:#F6EEE7;       /* lichte achtergrond (warme overgangskleur) */
+  --mint-rand:#E7D7CC;  /* randen en lijnen */
   --grijs:#91908E;      /* lijnen in het logo */
   --tekst:#1F1F1F;
   --wit:#FFFFFF;
@@ -67,7 +67,8 @@ header.klein .menu-knop{margin-top:0}
 .knop:hover{filter:brightness(1.07)}
 
 section{padding:5rem 0}
-.licht{background:var(--mint);border-top:1px solid var(--mint-rand);border-bottom:1px solid var(--mint-rand)}
+.licht{background:linear-gradient(135deg,#F4EAE0 0%,#EBD9CE 100%)}
+.licht + .licht{margin-top:4.5rem} /* witte balk tussen twee lichte blokken */
 .midden{text-align:center}
 .midden p{margin-left:auto;margin-right:auto}
 
@@ -83,6 +84,11 @@ section{padding:5rem 0}
 .twee{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
 .twee.boven{align-items:start}
 blockquote{font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.35;color:var(--bordeaux);font-weight:500;border-left:3px solid var(--roest);padding-left:1.5rem}
+.quote-groot{border:0;padding:0;text-align:center;max-width:30ch;margin:0 auto;font-family:"Source Serif 4",Georgia,serif;font-weight:400;font-size:clamp(1.8rem,3.6vw,2.8rem);line-height:1.3}
+.quote-groot::before{content:"\201C";display:block;font-size:5rem;line-height:.6;color:var(--roest);margin-bottom:1rem}
+.quote-groot cite{font-family:"Figtree",Arial,sans-serif;color:var(--roest);font-weight:500;margin-top:1.5rem}
+.kop-tekst{display:grid;grid-template-columns:1fr 1.3fr;gap:4rem;align-items:start}
+.kop-tekst h2{margin:0}
 cite{display:block;font-size:1rem;font-style:normal;color:var(--tekst);margin-top:1rem}
 .meer{display:inline-block;margin-top:1rem;color:var(--roest);font-weight:600}
 .portret{aspect-ratio:4/5;border-radius:24px;background:url("marieke.jpg") center/cover no-repeat,var(--mint);border:1px solid var(--mint-rand);display:grid;place-items:center;color:var(--grijs);font-style:italic;max-width:440px}
@@ -136,7 +142,8 @@ footer .klein-print{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.25);
   .hero h1{margin-left:0}
   .kaart,.hero.sub .kaart{margin-top:5rem}
   .foto-hint{display:none}
-  .tegels,.twee,.blokken,footer .wrap{grid-template-columns:1fr}
+  .tegels,.twee,.blokken,.kop-tekst,footer .wrap{grid-template-columns:1fr}
+  .kop-tekst{gap:1rem}
   .stappen{grid-template-columns:1fr 1fr}
 }
 @media (max-width:560px){
