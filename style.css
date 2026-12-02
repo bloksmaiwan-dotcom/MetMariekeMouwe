@@ -84,14 +84,18 @@ section{padding:5rem 0}
 .twee{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
 .twee.boven{align-items:start}
 blockquote{font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.35;color:var(--bordeaux);font-weight:500;border-left:3px solid var(--roest);padding-left:1.5rem}
-.quote-groot{border:0;padding:0;text-align:center;max-width:30ch;margin:0 auto;font-family:"Source Serif 4",Georgia,serif;font-weight:400;font-size:clamp(1.8rem,3.6vw,2.8rem);line-height:1.3}
-.quote-groot::before{content:"\201C";display:block;font-size:5rem;line-height:.6;color:var(--roest);margin-bottom:1rem}
-.quote-groot cite{font-family:"Figtree",Arial,sans-serif;color:var(--roest);font-weight:500;margin-top:1.5rem}
-.kop-tekst{display:grid;grid-template-columns:1fr 1.3fr;gap:4rem;align-items:start}
-.kop-tekst h2{margin:0}
+.quote-groot{position:relative;border:0;padding:1rem 0 0;text-align:center;max-width:34ch;margin:0 auto;font-family:"Source Serif 4",Georgia,serif;font-weight:400;font-style:italic;font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.35;text-wrap:balance}
+.quote-groot::before{content:"\201C";position:absolute;left:50%;top:-4.2rem;transform:translateX(-50%);font-family:"Source Serif 4",Georgia,serif;font-style:normal;font-size:9rem;line-height:1;color:var(--roest);opacity:.25;pointer-events:none}
+.quote-groot cite{display:flex;align-items:center;justify-content:center;gap:.75rem;font-family:"Figtree",Arial,sans-serif;font-style:normal;font-size:1rem;color:var(--roest);font-weight:500;margin-top:1.75rem}
+.quote-groot cite::before{content:"";width:2rem;height:1px;background:var(--roest)}
+.licht:has(.quote-groot){padding:7rem 0 5.5rem}
+.kolom{max-width:680px;margin:0 auto}
+.kolom h2{text-align:center;margin-bottom:1.75rem;text-wrap:balance}
+.kolom p{font-size:1.125rem}
+.kolom .meer{display:table;margin:1.75rem auto 0}
 cite{display:block;font-size:1rem;font-style:normal;color:var(--tekst);margin-top:1rem}
 .meer{display:inline-block;margin-top:1rem;color:var(--roest);font-weight:600}
-.portret{aspect-ratio:4/5;border-radius:24px;background:url("marieke.jpg") center/cover no-repeat,var(--mint);border:1px solid var(--mint-rand);display:grid;place-items:center;color:var(--grijs);font-style:italic;max-width:440px}
+.portret{display:block;width:100%;max-width:440px;aspect-ratio:4/5;object-fit:cover;border-radius:24px;background:var(--mint)}
 
 /* ---------- blokken en stappen ---------- */
 .blokken{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2rem}
@@ -99,6 +103,7 @@ cite{display:block;font-size:1rem;font-style:normal;color:var(--tekst);margin-to
 .blok .vorm{color:var(--roest);font-weight:500;margin-top:1rem}
 .stappen{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:2.5rem}
 .stappen li{counter-increment:s}
+.stappen.drie{grid-template-columns:repeat(3,1fr)}
 .stappen li::before{content:counter(s);display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid var(--roest);color:var(--roest);font-weight:600;margin-bottom:1rem}
 .stappen h3{font-size:1.2rem}
 .stappen p{font-size:1rem}
@@ -142,12 +147,11 @@ footer .klein-print{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.25);
   .hero h1{margin-left:0}
   .kaart,.hero.sub .kaart{margin-top:5rem}
   .foto-hint{display:none}
-  .tegels,.twee,.blokken,.kop-tekst,footer .wrap{grid-template-columns:1fr}
-  .kop-tekst{gap:1rem}
-  .stappen{grid-template-columns:1fr 1fr}
+  .tegels,.twee,.blokken,footer .wrap{grid-template-columns:1fr}
+  .stappen,.stappen.drie{grid-template-columns:1fr 1fr}
 }
 @media (max-width:560px){
-  .stappen{grid-template-columns:1fr}
+  .stappen,.stappen.drie{grid-template-columns:1fr}
   .kaart{padding:2rem 1.5rem}
   section{padding:3.5rem 0}
 }
