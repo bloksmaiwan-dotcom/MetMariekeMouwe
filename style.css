@@ -52,7 +52,7 @@ header{--nav-h:110px;--nav-h2:72px;--logo-h:120px;--logo-h2:44px;--pt:18px;--px:
    met een warme lichtgloed links, een heel geleidelijk verloop naar rechts voor de kop
    en onderaan een soepele overgang naar donker bordeaux (achter de kaart). */
 .hero{position:relative;background:
-  linear-gradient(180deg,rgba(116,48,47,0) 0,rgba(116,48,47,0) 30vw,rgba(116,48,47,.35) 40vw,rgba(116,48,47,.75) 49vw,#74302F 56vw),
+  linear-gradient(180deg,rgba(116,48,47,0) 0,rgba(116,48,47,0) var(--fade-a,30vw),rgba(116,48,47,.35) var(--fade-b,40vw),rgba(116,48,47,.75) var(--fade-c,49vw),#74302F 56.5vw),
   radial-gradient(ellipse 60% 70% at 25% 35%,rgba(255,228,205,.22),rgba(255,228,205,0) 70%),
   linear-gradient(rgba(150,85,75,.14),rgba(150,85,75,.14)),
   linear-gradient(90deg,rgba(110,50,48,0) 30%,rgba(110,50,48,.12) 50%,rgba(110,50,48,.24) 75%,rgba(110,50,48,.3) 100%),
@@ -61,9 +61,9 @@ header{--nav-h:110px;--nav-h2:72px;--logo-h:120px;--logo-h2:44px;--pt:18px;--px:
   #74302F;
   padding:30vh 0 5rem}
 .hero.sub{padding:27vh 0 4rem}
-/* subpagina's: foto loopt onderaan zacht over in wit, de kaart "landt" op de pagina */
-.hero.sub::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.25) 35%,rgba(255,255,255,.7) 70%,#fff 100%)}
+/* subpagina's: de foto blijft zichtbaar, alleen de onderrand loopt over in bordeaux.
+   Onder de foto loopt het bordeaux nog een stuk door, met een zandkleurige streep als scheiding. */
+.hero.sub{--fade-a:42vw;--fade-b:48vw;--fade-c:53vw;min-height:calc(56.25vw + 6rem);padding-bottom:4rem;border-bottom:6px solid #D9B48F}
 .hero.sub .wrap{position:relative;z-index:1}
 .hero.sub .kaart{box-shadow:0 18px 50px rgba(84,33,34,.12)}
 .foto-hint{position:absolute;left:5%;bottom:2rem;color:rgba(255,255,255,.8);font-style:italic;max-width:28ch;font-size:.95rem}
