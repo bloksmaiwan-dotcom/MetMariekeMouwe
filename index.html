@@ -7,7 +7,7 @@
 <title>MetMariekeMouwe – Training en coaching voor teamleiders</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
 <style>
   /* Kleuren overgenomen van metmariekemouwe.nl */
   :root{
@@ -33,28 +33,36 @@
   p{max-width:65ch}
   p+p{margin-top:1rem}
 
-  /* header */
-  header{position:fixed;inset:0 0 auto 0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--mint-rand)}
-  .concept{background:var(--mint);border-bottom:1px solid var(--mint-rand);color:var(--bordeaux);font-size:.85rem;text-align:center;padding:.2rem 1rem}
-  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:130px;transition:height .35s ease}
-  .logo img{height:105px;width:auto;display:block;transition:height .35s ease}
-  header.klein .nav{height:72px}
-  header.klein .logo img{height:54px}
-  header{transition:box-shadow .35s ease}
-  header.klein{box-shadow:0 2px 12px rgba(115,45,46,.12)}
-  .logo .alt{font-weight:700;color:var(--bordeaux);font-size:1.2rem;text-decoration:none}
-  .nav ul{display:flex;gap:1.75rem;list-style:none;font-weight:500}
-  .nav a{text-decoration:none;color:var(--bordeaux)}
-  .nav a:hover,.nav a[aria-current]{color:var(--roest);text-decoration:underline;text-underline-offset:6px}
-  .menu-knop{display:none;background:none;border:1px solid var(--bordeaux);color:var(--bordeaux);font:inherit;padding:.3rem .8rem;border-radius:4px}
+  /* header: transparant over de foto, logo groot in een wit blok */
+  header{position:fixed;inset:0 0 auto 0;z-index:20;transition:background-color .4s ease,box-shadow .4s ease}
+  .nav{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;height:110px;transition:height .4s ease}
+  .logo{display:block;background:var(--wit);border-radius:0 0 20px 20px;padding:18px 26px 20px;box-shadow:0 6px 20px rgba(0,0,0,.12);transition:padding .4s ease,border-radius .4s ease,margin .4s ease}
+  .logo img{height:120px;width:auto;display:block;transition:height .4s ease}
+  .logo .alt{display:block;font-weight:700;color:var(--bordeaux);font-size:1.4rem;line-height:120px;text-decoration:none;transition:line-height .4s ease,font-size .4s ease}
+  .nav ul{display:flex;gap:1.75rem;list-style:none;font-weight:500;margin-top:42px;transition:margin .4s ease}
+  .nav a{text-decoration:none;color:var(--wit);text-shadow:0 1px 8px rgba(0,0,0,.35)}
+  .nav .logo,.nav .logo .alt{text-shadow:none}
+  .nav ul a:hover,.nav ul a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+  .menu-knop{display:none;margin-top:28px;background:rgba(115,45,46,.85);border:1px solid var(--wit);color:var(--wit);font:inherit;padding:.3rem .8rem;border-radius:4px}
 
-  /* hero: foto met witte kaart, zoals Santing */
-  .hero{position:relative;background:var(--foto) left center/cover no-repeat,linear-gradient(135deg,#C9B6A6,#8E6F62 60%,#5E4540);padding-top:157px}
-  .hero-inner{display:flex;justify-content:flex-end;min-height:520px}
-  .foto-hint{position:absolute;left:8%;top:55%;color:rgba(255,255,255,.75);font-style:italic}
-  .kaart{background:var(--wit);width:min(640px,100%);padding:2.5rem 2.75rem 3rem;border-radius:0 0 24px 24px;align-self:flex-start}
-  .kaart h1{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:.35rem}
-  .kaart .sub{color:var(--roest);font-weight:500;font-size:1.15rem;margin-bottom:1.25rem}
+  /* na scrollen: gekleurde balk, logo klein erin */
+  header.klein{background:rgba(115,45,46,.94);box-shadow:0 2px 14px rgba(0,0,0,.15)}
+  header.klein .nav{height:72px;align-items:center}
+  header.klein .logo{padding:6px 12px;border-radius:10px;box-shadow:none}
+  header.klein .logo img{height:44px}
+  header.klein .logo .alt{line-height:44px;font-size:1.05rem}
+  header.klein .nav ul{margin-top:0}
+  header.klein .nav a{text-shadow:none}
+  header.klein .menu-knop{margin-top:0}
+
+  .concept{position:fixed;right:1rem;bottom:1rem;z-index:30;background:var(--mint);border:1px solid var(--mint-rand);color:var(--bordeaux);font-size:.85rem;padding:.35rem .9rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+
+  /* hero: grote kop op de foto, witte kaart eronder (zoals Santing) */
+  .hero{position:relative;background:var(--foto) left center/cover no-repeat,linear-gradient(135deg,#D9C2A8,#A8776A 55%,#6B3F3C);padding:34vh 0 5rem}
+  .foto-hint{position:absolute;left:5%;bottom:3rem;color:rgba(255,255,255,.8);font-style:italic;max-width:26ch}
+  .hero h1{font-family:"Source Serif 4",Georgia,serif;font-weight:400;color:var(--wit);font-size:clamp(3rem,7.5vw,6.4rem);line-height:1.02;max-width:9ch;margin-left:45%;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+  .kaart{background:var(--wit);width:min(660px,100%);margin:12rem 0 0 auto;padding:2.5rem 2.75rem 2.75rem;border-radius:24px}
+  .kaart h2{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:1rem}
 
   /* band over de foto */
   .band{background:linear-gradient(rgba(115,45,46,.86),rgba(115,45,46,.86)),var(--foto) left bottom/cover no-repeat,var(--bordeaux);color:var(--wit);padding:4.5rem 0}
@@ -114,15 +122,18 @@
   footer .klein{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.25);padding-top:1.25rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;opacity:.85}
 
   @media (max-width:900px){
-    .nav{height:96px}
-    .logo img{height:72px}
-    .hero{padding-top:123px}
+    .nav{height:90px}
+    .logo{padding:10px 14px 12px}
+    .logo img{height:70px}
+    .logo .alt{line-height:70px}
     .nav ul{display:none}
-    .nav.open ul{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--wit);padding:1rem 1.5rem;gap:.75rem;border-bottom:1px solid var(--mint-rand)}
+    .nav.open ul{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--bordeaux);padding:1rem 1.5rem;gap:.75rem;margin:0}
+    .nav.open ul a{text-shadow:none}
     .menu-knop{display:block}
-    .hero-inner{min-height:0;padding-top:260px}
-    .foto-hint{top:140px;left:1.5rem}
-    .kaart{border-radius:24px 24px 0 0;align-self:auto}
+    .hero{padding-top:200px}
+    .hero h1{margin-left:0}
+    .kaart{margin-top:6rem}
+    .foto-hint{display:none}
     .diensten,.waarom .wrap,.over .wrap,footer .wrap{grid-template-columns:1fr}
     .stappen{grid-template-columns:1fr 1fr}
     .portret{max-width:320px}
@@ -136,8 +147,9 @@
 </head>
 <body>
 
+<div class="concept">Concept</div>
+
 <header>
-  <div class="concept">Voorbeeld van de nieuwe website – concept</div>
   <nav class="wrap nav" aria-label="Hoofdmenu">
     <a class="logo" href="#top" aria-label="MetMariekeMouwe, naar boven">
       <img src="https://metmariekemouwe.nl/wp-content/uploads/2026/01/Logo-website-scaled.jpg" alt="MetMariekeMouwe – Training en Coaching"
@@ -156,11 +168,11 @@
 
 <main id="top">
   <div class="hero">
-    <span class="foto-hint" aria-hidden="true">Hier komt een sfeerfoto van Marieke</span>
-    <div class="wrap hero-inner">
+    <span class="foto-hint" aria-hidden="true">Hier komt de foto, bijvoorbeeld een roeiploeg met stuurman</span>
+    <div class="wrap">
+      <h1 class="reveal">Jij bent de coach van je team.</h1>
       <div class="kaart reveal">
-        <h1>Jij bent de coach van je team.</h1>
-        <p class="sub">Training en coaching voor teamleiders</p>
+        <h2>Training en coaching voor teamleiders</h2>
         <p>Hallo, met Marieke Mouwe. Als teamleider sta je elke dag midden in je team. Jij ziet wie wat nodig heeft, waar het schuurt en waar de energie zit. Daarom werk ik niet met je team, maar met jou.</p>
         <p>Ik leer je hoe je zelf de samenwerking in je team versterkt. Van een startend team dat elkaar nog moet vinden tot een zelfsturend team dat beter gebruik wil maken van verschillen. Geen jarenlange training: praktisch, concreet en compact.</p>
       </div>
