@@ -101,6 +101,8 @@ cite{display:block;font-size:1rem;font-style:normal;color:var(--tekst);margin-to
 .invullen{border:2px dashed var(--roest);border-radius:16px;padding:1.5rem;color:var(--roest);background:#FFF8F5;font-style:italic}
 .wiel{aspect-ratio:1;max-width:420px;border-radius:50%;border:2px dashed var(--grijs);display:grid;place-items:center;text-align:center;color:var(--grijs);font-style:italic;padding:2rem;background:var(--mint)}
 
+.wiel-img{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
+
 /* contact */
 .gegevens{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.5rem;font-size:1.1rem}
 .gegevens dt{color:var(--roest);font-weight:500}
