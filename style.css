@@ -15,7 +15,7 @@ body{font-family:"Figtree",Arial,sans-serif;font-size:1.0625rem;line-height:1.8;
 a{color:inherit}
 :focus-visible{outline:3px solid var(--roest);outline-offset:3px}
 .wrap{max-width:1200px;margin:0 auto;padding:0 1.5rem}
-h1,h2,h3{line-height:1.2;font-weight:600;color:var(--bordeaux)}
+h1,h2,h3{font-family:"Bricolage Grotesque","Figtree",Arial,sans-serif;line-height:1.15;font-weight:600;letter-spacing:-.01em;color:var(--bordeaux)}
 h2{font-size:clamp(1.7rem,3vw,2.2rem);margin-bottom:1rem}
 h3{font-size:1.35rem;font-weight:500;color:var(--roest);margin-bottom:.5rem}
 p{max-width:65ch}
@@ -48,23 +48,24 @@ header{--nav-h:110px;--nav-h2:72px;--logo-h:120px;--logo-h2:44px;--pt:18px;--px:
 .concept{position:fixed;right:1rem;bottom:1rem;z-index:30;background:var(--mint);border:1px solid var(--mint-rand);color:var(--bordeaux);font-size:.85rem;padding:.35rem .9rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 
 /* ---------- hero ---------- */
-/* overlay: lichte bordeaux waas over de hele foto, bovenin iets donkerder voor het menu,
-   en een geleidelijk verloop naar rechts zodat de kop op een rustige achtergrond staat.
-   De foto vult de volle breedte en loopt onderaan over in donker bordeaux (achter de kaart). */
+/* overlay: een zachte, gelijkmatige bordeaux gloed over de hele foto,
+   met een warme lichtgloed links, een heel geleidelijk verloop naar rechts voor de kop
+   en onderaan een soepele overgang naar donker bordeaux (achter de kaart). */
 .hero{position:relative;background:
-  linear-gradient(rgba(80,30,32,.3),rgba(80,30,32,.3)),
-  linear-gradient(180deg,rgba(40,15,15,.3) 0,rgba(40,15,15,0) 160px),
-  linear-gradient(90deg,rgba(84,33,34,0) 0%,rgba(84,33,34,0) 30%,rgba(84,33,34,.18) 40%,rgba(84,33,34,.45) 50%,rgba(84,33,34,.68) 60%,rgba(84,33,34,.8) 72%,rgba(84,33,34,.86) 100%),
-  linear-gradient(180deg,rgba(65,35,31,0) 0,rgba(65,35,31,0) 40vw,#41231F 57vw),
+  radial-gradient(ellipse 60% 70% at 25% 35%,rgba(255,210,170,.14),rgba(255,210,170,0) 70%),
+  linear-gradient(rgba(84,33,34,.38),rgba(84,33,34,.38)),
+  linear-gradient(90deg,rgba(84,33,34,0) 20%,rgba(84,33,34,.08) 40%,rgba(84,33,34,.2) 60%,rgba(84,33,34,.3) 80%,rgba(84,33,34,.34) 100%),
+  linear-gradient(180deg,rgba(40,15,15,.22) 0,rgba(40,15,15,0) 140px),
+  linear-gradient(180deg,rgba(65,35,31,0) 0,rgba(65,35,31,0) 30vw,rgba(65,35,31,.35) 40vw,rgba(65,35,31,.75) 50vw,#41231F 56vw),
   var(--foto) left top/100% auto no-repeat,
   #41231F;
-  padding:34vh 0 5rem}
-.hero.sub{padding:30vh 0 4rem}
+  padding:20vh 0 4.5rem}
+.hero.sub{padding:18vh 0 4rem}
 .foto-hint{position:absolute;left:5%;bottom:2rem;color:rgba(255,255,255,.8);font-style:italic;max-width:28ch;font-size:.95rem}
-.hero h1{font-family:"Source Serif 4",Georgia,serif;font-weight:400;color:var(--wit);font-size:clamp(3rem,7.5vw,6.4rem);line-height:1.02;max-width:9ch;margin-left:45%;text-shadow:0 2px 24px rgba(0,0,0,.25)}
-.hero.sub h1{font-size:clamp(2.6rem,6vw,5rem);max-width:12ch}
-.kaart{background:var(--wit);width:min(660px,100%);margin:12rem 0 0 auto;padding:2.5rem 2.75rem 2.75rem;border-radius:24px}
-.hero.sub .kaart{margin-top:8rem}
+.hero h1{font-family:"Source Serif 4",Georgia,serif;font-weight:400;color:var(--wit);font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1.05;max-width:10ch;margin-left:45%;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero.sub h1{font-size:clamp(2.4rem,5vw,4.2rem);max-width:12ch}
+.kaart{background:var(--wit);width:min(660px,100%);margin:5.5rem 0 0 auto;padding:2.5rem 2.75rem 2.75rem;border-radius:24px}
+.hero.sub .kaart{margin-top:4.5rem}
 .kaart h2{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:1rem}
 
 /* ---------- band ---------- */
