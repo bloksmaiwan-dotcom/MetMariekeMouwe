@@ -7,7 +7,7 @@
   --grijs:#91908E;      /* lijnen in het logo */
   --tekst:#1F1F1F;
   --wit:#FFFFFF;
-  --foto:url("hero.jpg"); /* standaard headerfoto; per pagina aan te passen */
+  --foto:url("hero.png"); /* standaard headerfoto; per pagina aan te passen */
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -48,7 +48,15 @@ header{--nav-h:110px;--nav-h2:72px;--logo-h:120px;--logo-h2:44px;--pt:18px;--px:
 .concept{position:fixed;right:1rem;bottom:1rem;z-index:30;background:var(--mint);border:1px solid var(--mint-rand);color:var(--bordeaux);font-size:.85rem;padding:.35rem .9rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 
 /* ---------- hero ---------- */
-.hero{position:relative;background:var(--foto) center/cover no-repeat,linear-gradient(135deg,#D9C2A8,#A8776A 55%,#6B3F3C);padding:34vh 0 5rem}
+/* overlay: bovenin iets donkerder voor het menu, rechts bordeaux-verloop voor de witte kop.
+   De foto vult de volle breedte en loopt onderaan over in donker bordeaux (achter de kaart). */
+.hero{position:relative;background:
+  linear-gradient(180deg,rgba(40,15,15,.35) 0,rgba(40,15,15,0) 160px),
+  linear-gradient(90deg,rgba(115,45,46,0) 30%,rgba(115,45,46,.35) 55%,rgba(90,35,36,.6) 100%),
+  linear-gradient(180deg,rgba(65,35,31,0) 0,rgba(65,35,31,0) 40vw,#41231F 57vw),
+  var(--foto) left top/100% auto no-repeat,
+  #41231F;
+  padding:34vh 0 5rem}
 .hero.sub{padding:30vh 0 4rem}
 .foto-hint{position:absolute;left:5%;bottom:2rem;color:rgba(255,255,255,.8);font-style:italic;max-width:28ch;font-size:.95rem}
 .hero h1{font-family:"Source Serif 4",Georgia,serif;font-weight:400;color:var(--wit);font-size:clamp(3rem,7.5vw,6.4rem);line-height:1.02;max-width:9ch;margin-left:45%;text-shadow:0 2px 24px rgba(0,0,0,.25)}
@@ -141,7 +149,9 @@ footer .klein-print{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.25);
   .nav.open ul{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--bordeaux);padding:1rem 1.5rem;gap:.75rem;margin:0}
   .nav.open ul a{text-shadow:none}
   .menu-knop{display:block}
-  .hero,.hero.sub{padding-top:200px}
+  .hero,.hero.sub{padding-top:200px;background:
+    linear-gradient(180deg,rgba(40,15,15,.45) 0,rgba(65,30,30,.55) 100%),
+    var(--foto) 20% top/cover no-repeat,#41231F}
   .hero h1{margin-left:0}
   .kaart,.hero.sub .kaart{margin-top:5rem}
   .foto-hint{display:none}
@@ -155,7 +165,7 @@ footer .klein-print{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.25);
 }
 
 /* ---------- contactpagina: formulier op foto ---------- */
-.contact-foto{background:var(--foto) center/cover no-repeat,linear-gradient(135deg,#D9C2A8,#A8776A 55%,#6B3F3C);padding:200px 0 5rem;min-height:100vh}
+.contact-foto{background:linear-gradient(rgba(90,35,36,.35),rgba(90,35,36,.35)),var(--foto) left center/cover no-repeat,linear-gradient(135deg,#D9C2A8,#A8776A 55%,#6B3F3C);padding:200px 0 5rem;min-height:100vh}
 .contact-raster>*{min-width:0}
 .contact-raster{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:start}
 .contact-kaart{background:var(--wit);border-radius:24px;padding:2.5rem 2.75rem}
