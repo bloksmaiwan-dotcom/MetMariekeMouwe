@@ -1,11 +1,15 @@
-// Menu met logo: logo blijft groot tot je een flink stuk langs de headerfoto bent gescrold
+// Menu met logo: schuift geleidelijk mee tijdens de eerste 260px scrollen
 const kop = document.querySelector('header');
-const hero = document.querySelector('.hero');
-function drempel(){ return hero ? Math.max(220, hero.offsetHeight * 0.5) : 220; }
-function check(){ kop.classList.toggle('klein', window.scrollY > drempel()); }
-addEventListener('scroll', check, {passive:true});
-addEventListener('resize', check);
-check();
+const AFSTAND = 260;
+let wacht = false;
+function update(){
+  const p = Math.min(1, Math.max(0, window.scrollY / AFSTAND));
+  document.documentElement.style.setProperty('--p', p.toFixed(3));
+  kop.classList.toggle('klein', p >= 1);
+  wacht = false;
+}
+addEventListener('scroll', () => { if (!wacht) { wacht = true; requestAnimationFrame(update); } }, {passive:true});
+update();
 
 // Mobiel menu
 const knop = document.querySelector('.menu-knop');

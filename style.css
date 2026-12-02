@@ -24,25 +24,26 @@ p+p,p+ul,ul+p{margin-top:1rem}
 .lijst li{margin-bottom:.4rem}
 .lijst li::marker{color:var(--roest)}
 
-/* ---------- header ---------- */
-header{position:fixed;inset:0 0 auto 0;z-index:20;transition:background-color .6s ease,box-shadow .6s ease}
-.nav{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;height:110px;transition:height .6s ease}
-.logo{display:block;background:var(--wit);border-radius:0 0 20px 20px;padding:18px 26px 20px;box-shadow:0 6px 20px rgba(0,0,0,.12);text-decoration:none;transition:padding .6s ease,border-radius .6s ease,box-shadow .6s ease}
-.logo img{height:120px;width:auto;display:block;transition:height .6s ease}
-.logo .alt{display:block;font-weight:700;color:var(--bordeaux);font-size:1.4rem;line-height:120px;transition:line-height .6s ease,font-size .6s ease}
-.nav ul{display:flex;gap:1.6rem;list-style:none;font-weight:500;margin-top:42px;transition:margin .6s ease}
-.nav ul a{text-decoration:none;color:var(--wit);text-shadow:0 1px 8px rgba(0,0,0,.35)}
+/* ---------- header ----------
+   --p loopt van 0 (bovenaan) naar 1 (na ~260px scrollen) en wordt gezet in main.js.
+   Alles schuift geleidelijk mee met het scrollen. */
+:root{--p:0}
+header{--nav-h:110px;--nav-h2:72px;--logo-h:120px;--logo-h2:44px;--pt:18px;--px:26px;--pb:20px;
+  position:fixed;inset:0 0 auto 0;z-index:20;
+  background:rgba(115,45,46,calc(var(--p) * .94));
+  box-shadow:0 2px 14px rgba(0,0,0,calc(var(--p) * .15))}
+.nav{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;height:calc(var(--nav-h) - (var(--nav-h) - var(--nav-h2)) * var(--p))}
+.logo{display:block;background:var(--wit);text-decoration:none;
+  margin-top:calc((var(--nav-h2) - var(--logo-h2) - 12px) / 2 * var(--p));
+  padding:calc(var(--pt) - (var(--pt) - 6px) * var(--p)) calc(var(--px) - (var(--px) - 12px) * var(--p)) calc(var(--pb) - (var(--pb) - 6px) * var(--p));
+  border-radius:calc(10px * var(--p)) calc(10px * var(--p)) calc(20px - 10px * var(--p)) calc(20px - 10px * var(--p));
+  box-shadow:0 6px 20px rgba(0,0,0,calc(.12 * (1 - var(--p))))}
+.logo img,.logo .alt{height:calc(var(--logo-h) - (var(--logo-h) - var(--logo-h2)) * var(--p));width:auto;display:block}
+.logo .alt{font-weight:700;color:var(--bordeaux);font-size:1.2rem;display:flex;align-items:center}
+.nav ul{display:flex;gap:1.6rem;list-style:none;font-weight:500;margin-top:calc(42px - 21px * var(--p))}
+.nav ul a{text-decoration:none;color:var(--wit);text-shadow:0 1px 8px rgba(0,0,0,calc(.35 * (1 - var(--p))))}
 .nav ul a:hover,.nav ul a[aria-current]{text-decoration:underline;text-underline-offset:6px}
-.menu-knop{display:none;margin-top:28px;background:rgba(115,45,46,.85);border:1px solid var(--wit);color:var(--wit);font:inherit;padding:.3rem .8rem;border-radius:4px}
-/* na scrollen: gekleurde balk, logo klein erin */
-header.klein{background:rgba(115,45,46,.94);box-shadow:0 2px 14px rgba(0,0,0,.15)}
-header.klein .nav{height:72px;align-items:center}
-header.klein .logo{padding:6px 12px;border-radius:10px;box-shadow:none}
-header.klein .logo img{height:44px}
-header.klein .logo .alt{line-height:44px;font-size:1.05rem}
-header.klein .nav ul{margin-top:0}
-header.klein .nav ul a{text-shadow:none}
-header.klein .menu-knop{margin-top:0}
+.menu-knop{display:none;margin-top:calc(28px - 14px * var(--p));background:rgba(115,45,46,.85);border:1px solid var(--wit);color:var(--wit);font:inherit;padding:.3rem .8rem;border-radius:4px}
 
 .concept{position:fixed;right:1rem;bottom:1rem;z-index:30;background:var(--mint);border:1px solid var(--mint-rand);color:var(--bordeaux);font-size:.85rem;padding:.35rem .9rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 
@@ -130,15 +131,12 @@ footer .klein-print{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.25);
 .js .d1{transition-delay:.15s}.js .d2{transition-delay:.3s}.js .d3{transition-delay:.45s}
 @media (prefers-reduced-motion:reduce){
   .js .reveal{opacity:1;transform:none;transition:none}
-  header,.nav,.logo,.logo img,.nav ul{transition:none}
 }
 
 /* ---------- mobiel ---------- */
 @media (max-width:900px){
-  .nav{height:90px}
-  .logo{padding:10px 14px 12px}
-  .logo img{height:70px}
-  .logo .alt{line-height:70px}
+  header{--nav-h:90px;--nav-h2:64px;--logo-h:70px;--logo-h2:40px;--pt:10px;--px:14px;--pb:12px}
+  .menu-knop{margin-top:calc(28px - 14px * var(--p))}
   .nav ul{display:none}
   .nav.open ul{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--bordeaux);padding:1rem 1.5rem;gap:.75rem;margin:0}
   .nav.open ul a{text-shadow:none}
